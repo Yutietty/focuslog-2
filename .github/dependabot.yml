@@ -1,24 +1,29 @@
 version: 2
 updates:
-- package-ecosystem: "npm"
-directory: "/apps/web"
-schedule:
-interval: "weekly"
-day: "monday"
-time: "09:00"
-timezone: "Asia/Tokyo"
-open-pull-requests-limit: 3
-groups:
-production:
-dependency-type: "production"
-patterns: ["*"]
-development:
-dependency-type: "development"
-patterns: ["*"]
-- package-ecosystem: "github-actions"
-directory: "/"
-schedule:
-interval: "monthly"
-time: "09:00"
-timezone: "Asia/Tokyo"
-open-pull-requests-limit: 1
+  # apps/web の npm 依存
+  - package-ecosystem: "npm"
+    directory: "/apps/web"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    open-pull-requests-limit: 3
+    groups:
+      production:
+        dependency-type: "production"
+        patterns:
+          - "*"
+      development:
+        dependency-type: "development"
+        patterns:
+          - "*"
+
+  # GitHub Actions の更新
+  - package-ecosystem: "github-actions"
+    directory: "/.github/workflows"
+    schedule:
+      interval: "monthly"
+      time: "09:00"
+      timezone: "Asia/Tokyo"
+    open-pull-requests-limit: 1
