@@ -1,0 +1,222 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: fadeUp 0.6s ease;
+}
+
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.subcopy {
+  font-size: 1.05rem;
+  color: var(--color-muted-strong);
+  max-width: 36rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 1.7rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  animation: floatIn 0.7s ease 0.08s both;
+}
+
+.cardDanger {
+  background: #fff4f2;
+  border: 1px solid #f3c4be;
+  border-radius: 20px;
+  padding: 1.7rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  animation: floatIn 0.7s ease 0.12s both;
+}
+
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  margin: 0;
+}
+
+.cardCopy {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.98rem;
+}
+
+.label {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.fileInput {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  padding: 0.65rem 0.8rem;
+  background: #fffdf8;
+  font-family: inherit;
+}
+
+.fileMeta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-muted);
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.button {
+  border-radius: 999px;
+  padding: 0.6rem 1.3rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+  background: #fffaf2;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  border-color: var(--color-accent);
+  box-shadow: 0 10px 18px rgba(18, 14, 8, 0.12);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+
+.buttonPrimary {
+  background: var(--color-accent);
+  color: #fffaf2;
+  border-color: transparent;
+}
+
+.buttonSecondary {
+  background: #fffaf2;
+}
+
+.buttonDanger {
+  background: #b42318;
+  color: #fff;
+  border-color: transparent;
+}
+
+.summary {
+  border-radius: 14px;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid rgba(155, 116, 72, 0.25);
+  background: rgba(155, 116, 72, 0.12);
+}
+
+.summaryTitle {
+  margin: 0 0 0.35rem;
+  font-weight: 600;
+}
+
+.summaryMeta {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--color-muted-strong);
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--color-muted-strong);
+}
+
+.status {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-muted-strong);
+}
+
+.error {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #b42318;
+  background: #fff1ef;
+  border: 1px solid #f1c2bb;
+  padding: 0.6rem 0.75rem;
+  border-radius: 12px;
+}
+
+.dangerZone {
+  margin-top: 0.5rem;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .card,
+  .cardDanger {
+    animation: none;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
