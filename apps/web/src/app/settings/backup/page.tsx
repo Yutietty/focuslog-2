@@ -50,12 +50,12 @@ export default function BackupPage() {
       const keyCount = Object.keys(backup.payload.localStorage).length;
       setExportStatus({
         tone: "success",
-        text: `Backup ready. ${keyCount} entries exported.`,
+        text: `バックアップを作成しました。${keyCount}件を書き出しました。`,
       });
     } catch {
       setExportStatus({
         tone: "error",
-        text: "Backup failed. Local storage is unavailable.",
+        text: "バックアップに失敗しました。ローカルストレージが利用できません。",
       });
     }
   };
@@ -72,7 +72,7 @@ export default function BackupPage() {
     if (!selectedFile) {
       setValidation({
         status: "invalid",
-        error: "Choose a backup file first.",
+        error: "先にバックアップファイルを選択してください。",
       });
       return;
     }
@@ -92,7 +92,7 @@ export default function BackupPage() {
     } catch {
       setValidation({
         status: "invalid",
-        error: "Could not read this file.",
+        error: "このファイルを読み込めませんでした。",
       });
     }
   };
@@ -106,7 +106,7 @@ export default function BackupPage() {
     if (result.ok) {
       setRestoreStatus({
         tone: "success",
-        text: `Restore complete. ${result.restoredKeys.length} entries restored.`,
+        text: `復元が完了しました。${result.restoredKeys.length}件を復元しました。`,
       });
       setConfirmRestore(false);
     } else {
@@ -119,13 +119,13 @@ export default function BackupPage() {
       const cleared = clearData();
       setClearStatus({
         tone: "success",
-        text: `Cleared ${cleared} entries from this device.`,
+        text: `この端末から${cleared}件を削除しました。`,
       });
       setConfirmClear(false);
     } catch {
       setClearStatus({
         tone: "error",
-        text: "Unable to clear local data.",
+        text: "ローカルデータを削除できませんでした。",
       });
     }
   };
@@ -135,20 +135,20 @@ export default function BackupPage() {
   return (
     <main className={styles.main}>
       <section className={styles.header}>
-        <span className={styles.kicker}>Settings</span>
-        <h1>Backup & Restore</h1>
+        <span className={styles.kicker}>設定</span>
+        <h1>バックアップと復元</h1>
         <p className={styles.subcopy}>
-          Export your local LifeDraft data as JSON, or restore a previous backup.
-          Everything stays on this device.
+          この端末のローカルデータをJSONで書き出し、必要に応じて復元できます。
+          クラウド保存分は含まれません。
         </p>
       </section>
 
       <section className={styles.grid}>
         <div className={styles.card}>
           <div className={styles.cardHeader}>
-            <h2 className={styles.cardTitle}>Export</h2>
+            <h2 className={styles.cardTitle}>書き出し</h2>
             <p className={styles.cardCopy}>
-              Download a snapshot of your local data for safekeeping.
+              現在のローカルデータをバックアップとして保存します。
             </p>
           </div>
           <button
@@ -156,7 +156,7 @@ export default function BackupPage() {
             className={`${styles.button} ${styles.buttonPrimary}`}
             onClick={handleExport}
           >
-            Download backup
+            バックアップをダウンロード
           </button>
           {exportStatus ? (
             <p
@@ -172,14 +172,13 @@ export default function BackupPage() {
 
         <div className={styles.card}>
           <div className={styles.cardHeader}>
-            <h2 className={styles.cardTitle}>Import</h2>
+            <h2 className={styles.cardTitle}>復元</h2>
             <p className={styles.cardCopy}>
-              Restore from a LifeDraft backup file. This will overwrite current
-              local data.
+              バックアップファイルから復元します。現在のローカルデータは上書きされます。
             </p>
           </div>
           <label className={styles.label} htmlFor="backup-file">
-            Backup file
+            バックアップファイル
           </label>
           <input
             id="backup-file"
@@ -189,7 +188,7 @@ export default function BackupPage() {
             onChange={handleFileChange}
           />
           {selectedFile ? (
-            <p className={styles.fileMeta}>Selected: {selectedFile.name}</p>
+            <p className={styles.fileMeta}>選択中: {selectedFile.name}</p>
           ) : null}
           <div className={styles.buttonRow}>
             <button
@@ -198,7 +197,7 @@ export default function BackupPage() {
               onClick={handleValidate}
               disabled={!selectedFile || validation.status === "validating"}
             >
-              {validation.status === "validating" ? "Validating..." : "Validate"}
+              {validation.status === "validating" ? "検証中..." : "検証する"}
             </button>
           </div>
           {validation.status === "invalid" ? (
@@ -208,10 +207,10 @@ export default function BackupPage() {
           ) : null}
           {validation.status === "valid" ? (
             <div className={styles.summary} role="status">
-              <p className={styles.summaryTitle}>Backup verified.</p>
+              <p className={styles.summaryTitle}>バックアップを確認しました。</p>
               <p className={styles.summaryMeta}>
-                {validation.summary.keyCount} entries, exported at{" "}
-                {validation.summary.exportedAt}.
+                {validation.summary.keyCount}件、書き出し日時:{" "}
+                {validation.summary.exportedAt}
               </p>
             </div>
           ) : null}
@@ -222,9 +221,7 @@ export default function BackupPage() {
               onChange={(event) => setConfirmRestore(event.target.checked)}
               disabled={!isValidBackup}
             />
-            <span>
-              Replace existing LifeDraft data with this backup.
-            </span>
+            <span>このバックアップで既存のローカルデータを置き換える</span>
           </label>
           <button
             type="button"
@@ -232,7 +229,7 @@ export default function BackupPage() {
             onClick={handleRestore}
             disabled={!isValidBackup || !confirmRestore}
           >
-            Restore backup
+            バックアップを復元
           </button>
           {restoreStatus ? (
             <p
@@ -250,10 +247,9 @@ export default function BackupPage() {
       <section className={styles.dangerZone}>
         <div className={styles.cardDanger}>
           <div className={styles.cardHeader}>
-            <h2 className={styles.cardTitle}>Danger zone</h2>
+            <h2 className={styles.cardTitle}>危険ゾーン</h2>
             <p className={styles.cardCopy}>
-              Clear all local LifeDraft data from this device. This cannot be
-              undone.
+              この端末のLifeDraftローカルデータをすべて削除します。元に戻せません。
             </p>
           </div>
           <label className={styles.checkboxRow}>
@@ -262,7 +258,7 @@ export default function BackupPage() {
               checked={confirmClear}
               onChange={(event) => setConfirmClear(event.target.checked)}
             />
-            <span>I understand this will delete my local data.</span>
+            <span>ローカルデータが削除されることを理解しました。</span>
           </label>
           <button
             type="button"
@@ -270,7 +266,7 @@ export default function BackupPage() {
             onClick={handleClear}
             disabled={!confirmClear}
           >
-            Clear local data
+            ローカルデータを削除
           </button>
           {clearStatus ? (
             <p

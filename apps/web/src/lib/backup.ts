@@ -30,7 +30,7 @@ type ParseResult =
 
 function getStorage(): Storage {
   if (typeof globalThis.localStorage === "undefined") {
-    throw new Error("Local storage is unavailable.");
+    throw new Error("ローカルストレージが利用できません。");
   }
   return globalThis.localStorage;
 }
@@ -46,7 +46,7 @@ function parseJsonInput(
     try {
       return { ok: true, value: JSON.parse(input) };
     } catch {
-      return { ok: false, error: "Invalid JSON." };
+      return { ok: false, error: "JSONが不正です。" };
     }
   }
   return { ok: true, value: input };
@@ -81,36 +81,39 @@ function parseBackup(input: unknown): ParseResult {
   }
 
   if (!isRecord(parsed.value)) {
-    return { ok: false, error: "Backup must be an object." };
+    return { ok: false, error: "バックアップはオブジェクトである必要があります。" };
   }
 
   const schemaVersion = parsed.value.schemaVersion;
   if (schemaVersion !== SCHEMA_VERSION) {
-    return { ok: false, error: "Unsupported schema version." };
+    return { ok: false, error: "未対応のスキーマバージョンです。" };
   }
 
   const exportedAt = parsed.value.exportedAt;
   if (typeof exportedAt !== "string") {
-    return { ok: false, error: "exportedAt must be a string." };
+    return { ok: false, error: "`exportedAt`は文字列である必要があります。" };
   }
 
   const payload = parsed.value.payload;
   if (!isRecord(payload)) {
-    return { ok: false, error: "payload must be an object." };
+    return { ok: false, error: "`payload`はオブジェクトである必要があります。" };
   }
 
   const localStoragePayload = payload.localStorage;
   if (!isRecord(localStoragePayload)) {
-    return { ok: false, error: "payload.localStorage must be an object." };
+    return {
+      ok: false,
+      error: "`payload.localStorage`はオブジェクトである必要があります。",
+    };
   }
 
   const entries: Record<string, string> = {};
   for (const [key, value] of Object.entries(localStoragePayload)) {
     if (!key.startsWith(APP_STORAGE_PREFIX)) {
-      return { ok: false, error: "Backup contains unsupported keys." };
+      return { ok: false, error: "バックアップに未対応のキーが含まれています。" };
     }
     if (typeof value !== "string") {
-      return { ok: false, error: "Backup values must be strings." };
+      return { ok: false, error: "バックアップの値は文字列である必要があります。" };
     }
     entries[key] = value;
   }
@@ -163,7 +166,7 @@ export function importData(json: unknown): ImportResult {
   try {
     storage = getStorage();
   } catch {
-    return { ok: false, error: "Local storage is unavailable." };
+    return { ok: false, error: "ローカルストレージが利用できません。" };
   }
 
   for (const key of getPrefixedKeys(storage)) {

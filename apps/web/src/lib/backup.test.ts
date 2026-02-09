@@ -63,7 +63,7 @@ describe("validateImport", () => {
     const result = validateImport("{bad json");
     expect(result.ok).toBe(false);
     if (!result.ok) {
-      expect(result.error).toBe("Invalid JSON.");
+      expect(result.error).toBe("JSONが不正です。");
     }
   });
 
@@ -76,7 +76,7 @@ describe("validateImport", () => {
 
     expect(result.ok).toBe(false);
     if (!result.ok) {
-      expect(result.error).toBe("Unsupported schema version.");
+      expect(result.error).toBe("未対応のスキーマバージョンです。");
     }
   });
 });

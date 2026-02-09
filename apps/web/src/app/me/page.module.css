@@ -1,0 +1,363 @@
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+.header {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  animation: fadeUp 0.6s ease;
+}
+
+.headerCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.subcopy {
+  font-size: 1.02rem;
+  color: var(--color-muted-strong);
+  max-width: 36rem;
+}
+
+.hero {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  min-height: 220px;
+  aspect-ratio: 16 / 9;
+  box-shadow: var(--shadow-soft);
+  background: var(--color-surface-alt);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(15, 23, 42, 0.28),
+    rgba(15, 23, 42, 0) 65%
+  );
+  z-index: 1;
+}
+
+.heroImage {
+  object-fit: cover;
+  filter: saturate(0.9) contrast(1.05);
+  z-index: 0;
+}
+
+.grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.7rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  animation: floatIn 0.7s ease 0.08s both;
+}
+
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+.cardCopy {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.button,
+.buttonLink {
+  border-radius: var(--radius-pill);
+  padding: 0.6rem 1.3rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+}
+
+.button {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.buttonLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.buttonLink:hover {
+  border-color: rgba(37, 99, 235, 0.3);
+  box-shadow: var(--shadow-soft);
+}
+
+.diagnosticCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.7rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: floatIn 0.7s ease 0.12s both;
+  position: relative;
+  overflow: hidden;
+}
+
+.diagnosticCard::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(
+      90deg,
+      rgba(37, 99, 235, 0.55),
+      rgba(99, 102, 241, 0.3)
+    )
+    1;
+  pointer-events: none;
+}
+
+.diagnosticNote {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-muted-strong);
+}
+
+.questionList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.question {
+  border: none;
+  border-top: 1px dashed var(--color-border);
+  padding-top: 1rem;
+  padding-left: 0;
+  padding-right: 0;
+  margin: 0;
+}
+
+.questionTitle {
+  font-weight: 600;
+  margin: 0 0 0.6rem;
+  font-size: 0.98rem;
+}
+
+.scale {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.5rem;
+}
+
+.scaleOption {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--color-muted-strong);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  padding: 0.4rem 0.75rem;
+  background: var(--color-surface-alt);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scaleOption input {
+  accent-color: var(--color-accent);
+}
+
+.scaleOption:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+.diagnosticActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.primaryButton,
+.secondaryButton {
+  border-radius: var(--radius-pill);
+  padding: 0.6rem 1.3rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.primaryButton {
+  background: var(--color-accent);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+}
+
+.secondaryButton {
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+}
+
+.primaryButton:hover,
+.secondaryButton:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
+
+.resultGrid {
+  display: grid;
+  gap: 1rem;
+}
+
+.resultCard {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+  background: var(--color-surface-alt);
+}
+
+.resultHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.resultLabel {
+  margin: 0;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.resultMeta {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  color: var(--color-muted);
+}
+
+.resultScoreBox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.resultScore {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.resultScoreHint {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.resultCopy {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+  color: var(--color-muted-strong);
+}
+
+.status {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--color-muted-strong);
+  background: var(--color-accent-soft);
+  border: 1px solid rgba(37, 99, 235, 0.2);
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-md);
+}
+
+.error {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #b42318;
+  background: rgba(244, 63, 94, 0.08);
+  border: 1px solid rgba(244, 63, 94, 0.25);
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 900px) {
+  .header {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .resultGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .card,
+  .diagnosticCard {
+    animation: none;
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
